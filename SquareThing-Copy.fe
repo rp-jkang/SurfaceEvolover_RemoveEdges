@@ -1,0 +1,38 @@
+// SquareThing.fe
+STRING
+space_dimension 2
+
+vertices
+// Square corners (fixed)
+1  0.0 0.0 Fixed
+2  1.0 0.0 Fixed
+3  1.0 1.0 Fixed
+4  0.0 1.0 Fixed
+// Points on edges (fixed)
+5  0.7 0.0 Fixed   // bottom edge
+6  0.2 0.0 Fixed   // bottom edge
+7  0.7 1.0 Fixed   // top edge
+8  0.2 1.0 Fixed   // top edge
+// Middle points (free)
+9  0.6 0.5
+10 0.3 0.5
+
+edges
+// Square boundary (fixed)
+1 1 6 Fixed
+2 6 5 Fixed
+3 5 2 Fixed
+4 2 3 Fixed
+5 3 7 Fixed
+6 7 8 Fixed
+7 8 4 Fixed
+8 4 1 Fixed
+
+// Connections to center (free)
+9   5 9
+10  7 9
+11  6 10
+12  8 10
+
+// Connection between middle points
+13  9 10
